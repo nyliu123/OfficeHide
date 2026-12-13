@@ -1,0 +1,3 @@
+Riverside survey practice payload
+
+Station IDs and readings are fictional. Use this file to verify the bytes recovered by OfficeHide.

@@ -1,0 +1,52 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{BFF530DA-2798-46B1-AC69-54AB58517C5D}</ProjectGuid>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>DocxAttachmentManager</RootNamespace>
+    <AssemblyName>OfficeHide</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>8.0</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator></ApplicationDefinition>
+    <Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="RecoveryResultWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon></Compile>
+    <Compile Include="RecoveryResultWindow.xaml.cs"><DependentUpon>RecoveryResultWindow.xaml</DependentUpon></Compile>
+    <Compile Include="ArchiveEngine.cs" />
+    <Compile Include="OfficePackageFormat.cs" />
+    <Compile Include="OfficeReferenceAnalysis.cs" />
+    <Compile Include="FileMetadata.cs" />
+    <Compile Include="CustomXmlEngine.cs" />
+    <Compile Include="PaddingEngine.cs" />
+    <None Include="App.config" />
+    <EmbeddedResource Include="$(MSBuildProjectDirectory)\Tools\ect.exe"><LogicalName>DocxAttachmentManager.Tools.ect.exe</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Templates\Reference.docx"><LogicalName>OfficeHide.Reference.docx</LogicalName></EmbeddedResource>
+  </ItemGroup>
+  <Target Name="CheckEmbeddedEct" BeforeTargets="PrepareForBuild"><Error Condition="!Exists('$(MSBuildProjectDirectory)\Tools\ect.exe')" Text="Put ect.exe in the Tools directory at the project root." /></Target>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

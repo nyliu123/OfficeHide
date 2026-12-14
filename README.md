@@ -1,4 +1,8 @@
-# OfficeHide · Hide Files in Office Documents
+<p align="center">
+  <img src="docs/officehide-icon.png" width="112" height="112" alt="OfficeHide icon">
+</p>
+
+<h1 align="center">OfficeHide</h1>
 
 OfficeHide hides files inside Word (`.docx`), Excel (`.xlsx`), and PowerPoint (`.pptx`) documents. It recompresses the source without changing the contents of its ZIP entries, then uses the space saved to store hidden files in Custom XML. If the package fits, OfficeHide pads it to **exactly the original number of bytes**. Use OfficeHide to verify and recover the hidden files.
 

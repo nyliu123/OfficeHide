@@ -8,6 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>DocxAttachmentManager</RootNamespace>
     <AssemblyName>OfficeHide</AssemblyName>
+    <ApplicationIcon>docs\officehide.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <LangVersion>8.0</LangVersion>
     <OutputPath>bin\$(Configuration)\</OutputPath>
@@ -44,6 +45,7 @@
     <Compile Include="CustomXmlEngine.cs" />
     <Compile Include="PaddingEngine.cs" />
     <None Include="App.config" />
+    <Resource Include="docs\officehide.ico" />
     <EmbeddedResource Include="$(MSBuildProjectDirectory)\Tools\ect.exe"><LogicalName>DocxAttachmentManager.Tools.ect.exe</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="Templates\Reference.docx"><LogicalName>OfficeHide.Reference.docx</LogicalName></EmbeddedResource>
   </ItemGroup>

@@ -1,7 +1,7 @@
 <Window x:Class="DocxAttachmentManager.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="OfficeHide" Width="1040" Height="760" MinWidth="760" MinHeight="660"
+        Title="OfficeHide" Icon="docs/officehide.ico" Width="1040" Height="760" MinWidth="760" MinHeight="660"
         WindowStartupLocation="CenterScreen" Background="#F1F5FB"
         FontFamily="Segoe UI" FontSize="14" Foreground="#20293B"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
